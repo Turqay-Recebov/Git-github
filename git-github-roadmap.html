@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git & GitHub — Tam Bələdçi (roadmap.sh)</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --accent: #f78166;
+    --accent2: #79c0ff;
+    --accent3: #56d364;
+    --accent4: #d2a8ff;
+    --accent5: #ffa657;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --code-bg: #1c2128;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .header {
+    background: linear-gradient(135deg, #161b22 0%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 24px 32px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f78166, #79c0ff, #56d364);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  .header p { color: var(--text-muted); font-size: 0.95rem; }
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px auto;
+    max-width: 900px;
+  }
+  .toc h2 { font-size: 1rem; color: var(--accent5); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+  }
+  .toc a {
+    color: var(--accent2);
+    text-decoration: none;
+    font-size: 0.88rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+    display: block;
+  }
+  .toc a:hover { background: var(--surface2); color: var(--text); }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 60px; }
+  .phase {
+    margin-bottom: 48px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .phase-header {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-header .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .basics .phase-header { background: linear-gradient(90deg, #1a2332, #161b22); }
+  .basics .phase-header .badge { background: #1f4e3d; color: var(--accent3); }
+  .github-ess .phase-header { background: linear-gradient(90deg, #1f2a3a, #161b22); }
+  .github-ess .phase-header .badge { background: #1c3a5f; color: var(--accent2); }
+  .collab .phase-header { background: linear-gradient(90deg, #2a1f3a, #161b22); }
+  .collab .phase-header .badge { background: #3a1f5f; color: var(--accent4); }
+  .bestpractice .phase-header { background: linear-gradient(90deg, #2a2a1f, #161b22); }
+  .bestpractice .phase-header .badge { background: #3a2a1f; color: var(--accent5); }
+  .team .phase-header { background: linear-gradient(90deg, #2a1f1f, #161b22); }
+  .team .phase-header .badge { background: #5f1f1f; color: var(--accent); }
+  .intermediate .phase-header { background: linear-gradient(90deg, #1a1f2a, #161b22); }
+  .intermediate .phase-header .badge { background: #1f2a3a; color: var(--accent2); }
+  .advanced .phase-header { background: linear-gradient(90deg, #1f1a2a, #161b22); }
+  .advanced .phase-header .badge { background: #2a1f3a; color: var(--accent4); }
+  .github-workflow .phase-header { background: linear-gradient(90deg, #1a2a1f, #161b22); }
+  .github-workflow .phase-header .badge { background: #1f3a2a; color: var(--accent3); }
+  .more-features .phase-header { background: linear-gradient(90deg, #2a1a1f, #161b22); }
+  .more-features .phase-header .badge { background: #3a1f2a; color: #ff79c0; }
+  .phase-body { padding: 20px 24px; }
+  .section { margin-bottom: 28px; }
+  .section:last-child { margin-bottom: 0; }
+  .section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent5);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent5);
+    flex-shrink: 0;
+  }
+  .sub-section { margin-bottom: 16px; }
+  .sub-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent2);
+    margin-bottom: 6px;
+    margin-top: 12px;
+  }
+  p { color: var(--text); margin-bottom: 8px; font-size: 0.92rem; }
+  code {
+    background: var(--code-bg);
+    color: #e6edf3;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: 0.85em;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 10px 0;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: #e6edf3;
+  }
+  pre .comment { color: #6e7681; }
+  pre .cmd { color: #79c0ff; }
+  pre .str { color: #a5d6ff; }
+  pre .flag { color: #ffa657; }
+  ul { padding-left: 20px; margin: 6px 0; }
+  ul li { font-size: 0.92rem; color: var(--text); margin-bottom: 4px; }
+  .tip {
+    background: #1f3a2a;
+    border-left: 3px solid var(--accent3);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 0.88rem;
+    color: #cae8cb;
+  }
+  .warn {
+    background: #3a2a1f;
+    border-left: 3px solid var(--accent5);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 0.88rem;
+    color: #e8d5ca;
+  }
+  .danger {
+    background: #3a1f1f;
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 0.88rem;
+    color: #e8caca;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 10px 0; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .card-title { font-size: 0.85rem; font-weight: 600; color: var(--accent4); margin-bottom: 6px; }
+  .back-to-top {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--accent2);
+    color: #0d1117;
+    border: none;
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>⚡ Git & GitHub — Tam Bələdçi</h1>
+  <p>roadmap.sh/git-github əsasında — Bütün mövzular izahlı şəkildə</p>
+</div>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>📋 Mündəricat</h2>
+    <div class="toc-grid">
+      <a href="#basics">1. Əsaslar</a>
+      <a href="#github-ess">2. GitHub Əsasları</a>
+      <a href="#collab">3. GitHub-da Əməkdaşlıq</a>
+      <a href="#bestpractice">4. Ən Yaxşı Təcrübələr</a>
+      <a href="#docs">5. Sənədləşmə</a>
+      <a href="#team">6. Komandada İşləmək</a>
+      <a href="#intermediate">7. Orta Səviyyə Git</a>
+      <a href="#github-workflow">8. GitHub İş Axını</a>
+      <a href="#advanced">9. Qabaqcıl Git</a>
+      <a href="#github-api">10. GitHub API</a>
+      <a href="#more-features">11. Əlavə Xüsusiyyətlər</a>
+    </div>
+  </div>
+
+  <!-- ===== 1. BASICS ===== -->
+  <div class="phase basics" id="basics">
+    <div class="phase-header">
+      <span class="badge">Başlanğıc</span>
+      🚀 Əsasları Öyrən (Learn the Basics)
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">Versiya Nəzarəti nədir?</div>
+        <div class="sub-section">
+          <div class="sub-title">Version Control nədir?</div>
+          <p>Versiya nəzarəti sistemi (VCS — Version Control System) layihə fayllarında baş verən dəyişiklikləri zaman içərisində izləyən bir sistemdir. Bir komanda olaraq işləyərkən, hər kəsin layihəyə etdiyi dəyişikliklər qeydə alınır — kim nəyi dəyişib, nə vaxt dəyişib, niyə dəyişib.</p>
+          <p>Bunun sayəsində istənilən köhnə versiyaya geri qayıtmaq mümkündür.</p>
+
+          <div class="sub-title">Niyə Versiya Nəzarəti istifadə edilir?</div>
+          <ul>
+            <li>Bütün dəyişiklik tarixçəsini saxlayır</li>
+            <li>Xətaları geri almağa imkan verir</li>
+            <li>Bir neçə nəfər eyni vaxtda fərqli xüsusiyyətlər üzərində işləyə bilir</li>
+            <li>Kod konfliktlərini idarə etməyə kömək edir</li>
+            <li>Kod icmalı (code review) prosesini asanlaşdırır</li>
+          </ul>
+
+          <div class="sub-title">Git vs Digər VCS Sistemləri</div>
+          <div class="grid2">
+            <div class="card">
+              <div class="card-title">Git (Paylanmış — DVCS)</div>
+              <ul>
+                <li>Hər developer-in tam tarixi var</li>
+                <li>Oflayn işləyir</li>
+                <li>Çox sürətlidir</li>
+                <li>Branch əməliyyatları çox asandır</li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-title">SVN / CVS (Mərkəzləşdirilmiş)</div>
+              <ul>
+                <li>Tək mərkəzi server var</li>
+                <li>İnternet tələb edir</li>
+                <li>Daha ləng</li>
+                <li>Branch idarəsi çətindir</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Git-i Lokalda Quraşdırmaq</div>
+        <pre><span class="comment"># Ubuntu / Debian</span>
+sudo apt install git
+
+<span class="comment"># macOS (Homebrew ilə)</span>
+brew install git
+
+<span class="comment"># Windows</span>
+<span class="comment"># https://git-scm.com/download/win — saytdan yükləyin</span>
+
+<span class="comment"># Versiyonu yoxlayın</span>
+git <span class="flag">--version</span></pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Repository (Depo) nədir?</div>
+        <p>Repository (repo) layihənizin bütün fayllarını, qovluqlarını və dəyişiklik tarixçəsini saxlayan yerdən ibarətdir. Bunu "layihənin ana qovluğu" kimi düşünə bilərsiniz. Hər repoda gizli <code>.git</code> qovluğu olur — bu qovluq Git-in bütün daxili məlumatlarını saxlayır.</p>
+
+        <div class="sub-title">git init</div>
+        <p>Yeni bir Git deposunu başlatmaq üçün istifadə olunur. Bu əmr mövcud qovluğu Git deposuna çevirir.</p>
+        <pre><span class="comment"># Mövcud qovluqda Git deponu başlat</span>
+git init
+
+<span class="comment"># Yeni adlandırılmış qovluq yaradıb başlat</span>
+git init my-project</pre>
+
+        <div class="sub-title">git config</div>
+        <p>Git-in parametrlərini (ad, e-mail, redaktor və s.) tənzimləmək üçün istifadə olunur.</p>
+        <pre><span class="comment"># Global (bütün layihələr üçün)</span>
+git config <span class="flag">--global</span> user.name <span class="str">"Adınız Soyadınız"</span>
+git config <span class="flag">--global</span> user.email <span class="str">"email@nümunə.az"</span>
+git config <span class="flag">--global</span> core.editor <span class="str">"code --wait"</span>
+
+<span class="comment"># Yalnız bu layihə üçün (lokal)</span>
+git config user.name <span class="str">"Başqa Ad"</span>
+
+<span class="comment"># Bütün konfiqurasiyanı göstər</span>
+git config <span class="flag">--list</span></pre>
+
+        <div class="sub-title">Lokal vs Qlobal Konfiqurasiya</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">--global</div>
+            <p>Kompüterinizdəki bütün Git layihələrinə tətbiq olunur. <code>~/.gitconfig</code> faylında saxlanır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Lokal (default)</div>
+            <p>Yalnız hal-hazırkı layihəyə tətbiq olunur. <code>.git/config</code> faylında saxlanır. Global-ı üstələyir.</p>
+          </div>
+        </div>
+
+        <div class="sub-title">Repository İnisializasiyası</div>
+        <pre><span class="comment"># 1. Qovluq yarat</span>
+mkdir yeni-layihe && cd yeni-layihe
+
+<span class="comment"># 2. Git deponu başlat</span>
+git init
+
+<span class="comment"># 3. Faylını yarat</span>
+echo <span class="str">"# Mənim Layihəm"</span> > README.md
+
+<span class="comment"># 4. Vəziyyəti yoxla</span>
+git status</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Giriş və Git Əmrləri (Intro and Git Commands)</div>
+
+        <div class="sub-title">İş Sahəsi (Working Directory)</div>
+        <p>Fayllarınızı birbaşa redaktə etdiyiniz yerdir. Git bu qovluqdakı faylları izləyir, amma dəyişiklikləri avtomatik saxlamır.</p>
+
+        <div class="sub-title">Hazırlıq Sahəsi (Staging Area)</div>
+        <p>Commit etməzdən əvvəl dəyişikliklərinizi "hazırladığınız" aralıq yerdir. <code>git add</code> əmri ilə faylları buraya göndərirsiniz. Növbəti commit-də nəyin olacağını seçirsiniz.</p>
+
+        <div class="sub-title">Dəyişiklikləri Commit etmək</div>
+        <pre><span class="comment"># Faylı izləməyə əlavə et (staging area-ya göndər)</span>
+git add fayl.txt
+
+<span class="comment"># Bütün dəyişiklikləri əlavə et</span>
+git add .
+
+<span class="comment"># Commit et</span>
+git commit <span class="flag">-m</span> <span class="str">"feat: ilk commit — README əlavə edildi"</span>
+
+<span class="comment"># Əlavə etmə və commit-i birlikdə (yalnız izlənən fayllar üçün)</span>
+git commit <span class="flag">-am</span> <span class="str">"fix: xəta düzəldildi"</span></pre>
+
+        <div class="sub-title">.gitignore</div>
+        <p>Git-in izləməməli olduğu faylları və qovluqları burada göstərirsiniz. Şifrələr, node_modules, build qovluqları kimi şeyləri buraya yazırsınız.</p>
+        <pre><span class="comment"># .gitignore nümunəsi</span>
+node_modules/
+.env
+*.log
+dist/
+.DS_Store
+__pycache__/</pre>
+
+        <div class="sub-title">Commit Tarixçəsinə Baxmaq</div>
+        <pre><span class="comment"># Tam tarixçə</span>
+git log
+
+<span class="comment"># Qısa formatda</span>
+git log <span class="flag">--oneline</span>
+
+<span class="comment"># Qrafik şəkildə branch-larla</span>
+git log <span class="flag">--oneline --graph --all</span>
+
+<span class="comment"># Son N commit</span>
+git log <span class="flag">-5</span></pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Branch Əsasları</div>
+
+        <div class="sub-title">Branch Yaratmaq</div>
+        <pre>git branch yeni-xususiyyet</pre>
+
+        <div class="sub-title">Branch Adını Dəyişmək</div>
+        <pre><span class="comment"># Hal-hazırkı branch-ın adını dəyiş</span>
+git branch <span class="flag">-m</span> köhnə-ad yeni-ad</pre>
+
+        <div class="sub-title">Branch Silmək</div>
+        <pre><span class="comment"># Birləşdirilmiş branch-ı sil</span>
+git branch <span class="flag">-d</span> branch-adı
+
+<span class="comment"># Zorla sil (birləşdirilməmiş olsa belə)</span>
+git branch <span class="flag">-D</span> branch-adı</pre>
+
+        <div class="sub-title">Branch-a Keçmək (Checkout)</div>
+        <pre><span class="comment"># Branch-a keç</span>
+git checkout branch-adı
+
+<span class="comment"># Yeni branch yarat və keç (müasir üsul)</span>
+git switch <span class="flag">-c</span> yeni-branch
+git checkout <span class="flag">-b</span> yeni-branch</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Birləşdirmə Əsasları (Merging Basics)</div>
+        <pre><span class="comment"># main branch-a keç</span>
+git checkout main
+
+<span class="comment"># Xüsusiyyət branch-ını birləşdir</span>
+git merge xususiyyet-branch</pre>
+
+        <div class="sub-title">Əsas Əməkdaşlıq (Basic Collaboration)</div>
+        <p>Git-in əsas iş axını belədir: faylları dəyişin → staging-ə əlavə edin → commit edin → uzaq depoya göndərin (push). Komanda üzvləri eyni uzaq depoyu paylaşır.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 2. GITHUB ESSENTIALS ===== -->
+  <div class="phase github-ess" id="github-ess">
+    <div class="phase-header">
+      <span class="badge">GitHub</span>
+      🐙 GitHub Əsasları (GitHub Essentials)
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">Hesab Yaratmaq</div>
+        <p><strong>github.com</strong> saytına daxil olun, "Sign up" düyməsinə basın, istifadəçi adı, e-mail və şifrə seçin. İki faktorlu doğrulama (2FA) aktiv etməyi tövsiyə edirik.</p>
+
+        <div class="sub-title">GitHub İnterfeysi</div>
+        <ul>
+          <li><strong>Dashboard:</strong> Abunə olduğunuz repolar və aktivlik lentiniz</li>
+          <li><strong>Explore:</strong> Populyar repolar və mövzuları kəşf edin</li>
+          <li><strong>Notifications:</strong> Sizi bildirişlər</li>
+          <li><strong>Profile:</strong> Şəxsi səhifəniz və töhfə qrafiki</li>
+        </ul>
+
+        <div class="sub-title">Profil Qurmaq</div>
+        <ul>
+          <li>Foto, bio, yer, şirkət, vebsayt əlavə edin</li>
+          <li>Pinned repolarınızı seçin</li>
+          <li>README.md profili yaradın (aşağıda izah olunur)</li>
+        </ul>
+
+        <div class="sub-title">Repository Yaratmaq</div>
+        <pre><span class="comment"># GitHub-da repo yaratdıqdan sonra lokal repo ilə bağla</span>
+git remote add origin https://github.com/istifadeciadı/repo-adı.git
+git branch <span class="flag">-M</span> main
+git push <span class="flag">-u</span> origin main</pre>
+
+        <div class="sub-title">Profil README</div>
+        <p>GitHub istifadəçi adınızla eyni adlı xüsusi bir repo yaradırsınız (məs. <code>username/username</code>). Bu repodakı <code>README.md</code> profil səhifənizdə görünür.</p>
+
+        <div class="sub-title">Şəxsi (Private) vs İctimai (Public)</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Public</div>
+            <p>Hər kəs görə bilər. Açıq mənbə layihələr üçün idealdır. GitHub Stars ala bilərsiniz.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Private</div>
+            <p>Yalnız siz və əlavə etdiyiniz əməkdaşlar görə bilər. Şəxsi və kommersiya layihələri üçün.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Git Uzaqdan İdarəsi (Git Remotes)</div>
+
+        <div class="sub-title">Remote-ları İdarə etmək</div>
+        <pre><span class="comment"># Mövcud remote-ları listlə</span>
+git remote <span class="flag">-v</span>
+
+<span class="comment"># Remote əlavə et</span>
+git remote add origin https://github.com/istifadeci/repo.git
+
+<span class="comment"># Remote URL-ni dəyiş</span>
+git remote set-url origin yeni-url
+
+<span class="comment"># Remote-u sil</span>
+git remote remove origin</pre>
+
+        <div class="sub-title">Push / Pull</div>
+        <pre><span class="comment"># Dəyişiklikləri göndər</span>
+git push origin main
+
+<span class="comment"># Dəyişiklikləri al (fetch + merge)</span>
+git pull origin main
+
+<span class="comment"># İlk dəfə push (upstream təyin et)</span>
+git push <span class="flag">-u</span> origin main</pre>
+
+        <div class="sub-title">Merge etmədən Fetch</div>
+        <pre><span class="comment"># Uzaqdakı dəyişiklikləri yüklə amma birləşdirmə</span>
+git fetch origin
+
+<span class="comment"># Sonra manual merge et</span>
+git merge origin/main</pre>
+        <div class="tip">💡 <code>git pull</code> = <code>git fetch</code> + <code>git merge</code>. Fetch-i ayrıca istifadə etmək dəyişiklikləri görüb sonra birləşdirməyə imkan verir.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 3. COLLABORATION ===== -->
+  <div class="phase collab" id="collab">
+    <div class="phase-header">
+      <span class="badge">Əməkdaşlıq</span>
+      🤝 GitHub-da Əməkdaşlıq
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">Fork vs Clone</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Fork</div>
+            <p>Başqasının reposunu öz GitHub hesabınıza kopyalayır. Açıq mənbəyə töhfə vermək üçün istifadə olunur. Orijinal repo ilə əlaqə saxlayır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Clone</div>
+            <p>Reponu lokal komputerinizə endirir. Birbaşa əldə çatışan bir repoda işləmək üçün istifadə olunur.</p>
+          </div>
+        </div>
+        <pre><span class="comment"># Reponu klonla</span>
+git clone https://github.com/istifadeci/repo.git
+
+<span class="comment"># Müəyyən bir branch-la klonla</span>
+git clone <span class="flag">-b</span> develop https://github.com/istifadeci/repo.git</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Issues (Problemlər)</div>
+        <p>GitHub Issues bir layihədəki tapşırıqları, xətaları, xüsusiyyət istəklərini izləmək üçün istifadə olunur. Hər issue-nun başlığı, təsviri, etiketləri, təyin edilmiş şəxsi və milestone-u ola bilər.</p>
+
+        <div class="sub-title">Pull Requests (PR)</div>
+        <p>Pull Request — bir branch-dakı dəyişiklikləri başqa branch-a birləşdirmək üçün göndərilən bir təklifdir. Komanda üzvləri kodu icmal edə, şərh yaza, dəyişiklik tələb edə bilər.</p>
+
+        <div class="sub-title">Fork-dan PR göndərmək</div>
+        <pre><span class="comment"># 1. Orijinal reponu fork edin (GitHub-da)</span>
+<span class="comment"># 2. Fork-unuzu klonlayın</span>
+git clone https://github.com/sizin-adınız/repo.git
+
+<span class="comment"># 3. Orijinalı upstream kimi əlavə edin</span>
+git remote add upstream https://github.com/orijinal/repo.git
+
+<span class="comment"># 4. Yeni branch yaradın</span>
+git checkout <span class="flag">-b</span> menim-duzeltmem
+
+<span class="comment"># 5. Dəyişiklikləri edin, commit edin</span>
+git add . && git commit <span class="flag">-m</span> <span class="str">"fix: xəta düzəldildi"</span>
+
+<span class="comment"># 6. Fork-unuza göndərin</span>
+git push origin menim-duzeltmem
+
+<span class="comment"># 7. GitHub-da "New Pull Request" düyməsinə basın</span></pre>
+
+        <div class="sub-title">Collaborators (Əməkdaşlar)</div>
+        <p>Şəxsi reponuza birbaşa push hüququ vermək üçün Settings → Collaborators bölməsindən istifadəçi əlavə edirsiniz.</p>
+
+        <div class="sub-title">Etiketlər (Labels)</div>
+        <p>Issues və PR-ları kateqoriyalara bölmək üçün rəngli etiketlər istifadə olunur: <code>bug</code>, <code>enhancement</code>, <code>good first issue</code>, <code>help wanted</code> və s.</p>
+
+        <div class="sub-title">Mentions, Reactions, Commenting</div>
+        <ul>
+          <li><strong>@mention:</strong> Şərhdə kiməsə bildiriş göndər (<code>@istifadeciadı</code>)</li>
+          <li><strong>Reactions:</strong> 👍 👎 ❤️ 🎉 kimi emoji reaksiyaları</li>
+          <li><strong>Saved Replies:</strong> Tez-tez istifadə etdiyiniz şərhlər üçün şablonlar</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Birləşdirmə Strategiyaları (Merge Strategies)</div>
+
+        <div class="sub-title">Fast-Forward vs Non-Fast-Forward</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Fast-Forward</div>
+            <p>Əsas branch dəyişməyibsə, sadəcə pointer-i irəli çəkir. Xüsusi bir merge commit yaratmır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Non-FF (--no-ff)</div>
+            <p>Həmişə merge commit yaradır, branch-ın mövcudluğunu tarixçədə qoruyur.</p>
+          </div>
+        </div>
+        <pre>git merge <span class="flag">--no-ff</span> xususiyyet-branch</pre>
+
+        <div class="sub-title">Konfliktlərin Həlli</div>
+        <pre><span class="comment"># Konflikt olduqda fayllar bu şəkildə görünür:</span>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Mövcud branch-dakı məzmun
+=======
+Birləşdirilən branch-dakı məzmun
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; xususiyyet-branch
+
+<span class="comment"># Faylı redaktə edib konflikt işarələrini silin</span>
+<span class="comment"># Sonra:</span>
+git add konfliktli-fayl.txt
+git commit <span class="flag">-m</span> <span class="str">"merge: konflikt həll edildi"</span></pre>
+
+        <div class="sub-title">Rebase Squash</div>
+        <pre><span class="comment"># Son 3 commit-i interaktiv rebase ilə birləşdir</span>
+git rebase <span class="flag">-i</span> HEAD~3
+<span class="comment"># Açılan redaktorda "pick" əvəzinə "squash" yaz</span></pre>
+
+        <div class="sub-title">Cherry Picking</div>
+        <p>Başqa bir branch-dan yalnız müəyyən bir commit-i götürmək üçün istifadə olunur.</p>
+        <pre><span class="comment"># Bir commit-i götür</span>
+git cherry-pick abc1234
+
+<span class="comment"># Bir neçə commit</span>
+git cherry-pick abc1234 def5678</pre>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 4. BEST PRACTICES ===== -->
+  <div class="phase bestpractice" id="bestpractice">
+    <div class="phase-header">
+      <span class="badge">Keyfiyyət</span>
+      ✨ Ən Yaxşı Təcrübələr (Best Practices)
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">Commit Mesajları</div>
+        <p>Yaxşı commit mesajı gələcəkdə sizi və komandanızı xilas edər. Conventional Commits standartına riayət edin:</p>
+        <pre><span class="comment"># Format: tip(əhatə): qısa təsvir</span>
+feat(auth): istifadəçi girişi əlavə edildi
+fix(api): null pointer xətası düzəldildi
+docs(readme): quraşdırma təlimatı yeniləndi
+refactor(db): sorğu optimallaşdırıldı
+test(user): vahid testlər əlavə edildi
+chore: asılılıqlar yeniləndi</pre>
+        <ul>
+          <li>Əmr formasında yazın: "Əlavə et" (nə etdi yox, nə edir)</li>
+          <li>50 simvoldan qısa saxlayın</li>
+          <li>Niyəsini şərh edin, necəsini yox</li>
+        </ul>
+
+        <div class="sub-title">Branch Adlandırma</div>
+        <pre><span class="comment"># Tövsiyə olunan formatlar:</span>
+feature/istifadeci-girisi
+bugfix/girish-xetasi-duzeltme
+hotfix/kritik-tehlukesizlik
+release/v2.1.0
+chore/asililiglar-yenileme</pre>
+
+        <div class="sub-title">PR Qaydaları</div>
+        <ul>
+          <li>PR-ı kiçik tutun — bir PR bir xüsusiyyət/düzəltmə</li>
+          <li>Açıqlayıcı başlıq və təsvir yazın</li>
+          <li>Screenshot və ya video əlavə edin (UI dəyişiklikləri üçün)</li>
+          <li>İlgili issue-ya istinad edin: <code>Closes #42</code></li>
+          <li>Testlərin keçdiyindən əmin olun</li>
+        </ul>
+
+        <div class="sub-title">Kod İcmalı (Code Review)</div>
+        <ul>
+          <li>Şəxsə yox, koda diqqət edin</li>
+          <li>Suallar soruşun, tənqid etməyin</li>
+          <li>Nüansları izah edin</li>
+          <li>Yaxşı şeyləri də qeyd edin</li>
+          <li>24–48 saat ərzində cavab verin</li>
+        </ul>
+
+        <div class="sub-title">Töhfə Qaydaları (Contribution Guidelines)</div>
+        <p>Açıq mənbə layihələrdə <code>CONTRIBUTING.md</code> faylında yazılır: necə issue açmaq, PR göndərmək, kod standartları və s.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 5. DOCUMENTATION ===== -->
+  <div class="phase bestpractice" id="docs">
+    <div class="phase-header">
+      <span class="badge">Sənədlər</span>
+      📄 Sənədləşmə (Documentation)
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">Markdown</div>
+        <p>GitHub-da sənədlər Markdown formatında yazılır. Sadə mətn sintaksisi ilə başlıqlar, siyahılar, cədvəllər, kod blokları yaratmaq mümkündür.</p>
+        <pre><span class="comment"># H1 Başlıq</span>
+## H2 Başlıq
+**Qalın** və *italic*
+
+- Siyahı elementi
+- Digər element
+
+\`kod bloku\`
+
+| Sütun 1 | Sütun 2 |
+|---------|---------|
+| Dəyər 1 | Dəyər 2 |</pre>
+
+        <div class="sub-title">Layihə README-si</div>
+        <p>Hər ciddi layihənin <code>README.md</code> faylı olmalıdır. Bu fayl layihənin "üz vərəqi"dir:</p>
+        <ul>
+          <li>Layihənin adı və qısa təsviri</li>
+          <li>Badges (test statusu, versiya, lisenziya)</li>
+          <li>Xüsusiyyətlər</li>
+          <li>Quraşdırma təlimatları</li>
+          <li>İstifadə nümunələri</li>
+          <li>Töhfə qaydaları</li>
+          <li>Lisenziya</li>
+        </ul>
+
+        <div class="sub-title">GitHub Wikis</div>
+        <p>GitHub-da hər reponun öz Wiki bölməsi var. Uzun, ətraflı sənədlər, API istinadları, arxitektura izahları üçün istifadə olunur.</p>
+
+        <div class="sub-title">Təmiz Git Tarixçəsi</div>
+        <ul>
+          <li>Hər commit mənalı olmalıdır</li>
+          <li>PR birləşdirməzdən əvvəl squash edin</li>
+          <li>İnteraktiv rebase ilə tarixçəni düzəldin</li>
+          <li><code>git commit --amend</code> ilə son commit-i yeniləyin</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 6. WORKING IN A TEAM ===== -->
+  <div class="phase team" id="team">
+    <div class="phase-header">
+      <span class="badge">Komanda</span>
+      👥 Komandada İşləmək (Working in a Team)
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">GitHub Təşkilatları (Organizations)</div>
+        <p>GitHub Organizations bir şirkət, bir açıq mənbə layihə və ya bir komanda üçün çoxlu repolar, komandalar və icazələri idarə etməyə imkan verir.</p>
+
+        <div class="sub-title">Collaborators / Members</div>
+        <ul>
+          <li><strong>Owner:</strong> Tam idarə hüququ</li>
+          <li><strong>Member:</strong> Müəyyən repolara giriş</li>
+          <li><strong>Outside Collaborator:</strong> Xarici töhfəçi, məhdud giriş</li>
+        </ul>
+
+        <div class="sub-title">Təşkilat daxilindəki Komandalar</div>
+        <p>Teams — müəyyən repolara müəyyən icazələr verilmiş istifadəçi qruplarıdır. Məs: "Backend Team", "Design Team", "DevOps Team".</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Projects</div>
+        <p>GitHub Projects layihə idarəsi (project management) alətidir. Issues, PR-lar və tapşırıqları vizual idarə etməyə imkan verir.</p>
+
+        <div class="sub-title">Kanban Lövhəsi</div>
+        <p>Tapşırıqları sütunlar üzrə idarə edirsiniz: <strong>Todo → In Progress → Done</strong></p>
+
+        <div class="sub-title">Roadmaps</div>
+        <p>Timeline görünüşündə tapşırıqları zaman dilimlərinə yerləşdirə bilərsiniz.</p>
+
+        <div class="sub-title">Avtomatlaşdırmalar</div>
+        <p>PR birləşdirildikdə tapşırığı avtomatik "Done"-a keçirmək kimi iş axınlarını avtomatlaşdırırsınız.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Discussions</div>
+        <p>Layihə ilə bağlı müzakirələr, suallar, ideyalar üçün forum formatında bir platforma. Issues-dan fərqli olaraq daha çox söhbət xarakteri daşıyır.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 7. INTERMEDIATE GIT ===== -->
+  <div class="phase intermediate" id="intermediate">
+    <div class="phase-header">
+      <span class="badge">Orta Səviyyə</span>
+      🔧 Orta Səviyyə Git Mövzuları
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">Git Stash</div>
+        <p>Commit etmədən dəyişikliklərinizi müvəqqəti olaraq saxlamaq üçün istifadə olunur. Başqa bir branch-a keçmək lazım gəldikdə, amma hazır deyilsinizsə.</p>
+        <pre><span class="comment"># Dəyişiklikləri stash-a qoy</span>
+git stash
+
+<span class="comment"># Mesajla stash</span>
+git stash push <span class="flag">-m</span> <span class="str">"yarım qalmış giriş xüsusiyyəti"</span>
+
+<span class="comment"># Stash siyahısını göstər</span>
+git stash list
+
+<span class="comment"># Ən son stash-ı geri al (stash-dan sil)</span>
+git stash pop
+
+<span class="comment"># Ən son stash-ı tətbiq et (stash-da saxla)</span>
+git stash apply
+
+<span class="comment"># Müəyyən stash-ı tətbiq et</span>
+git stash apply stash@{2}
+
+<span class="comment"># Bütün stash-ları sil</span>
+git stash clear</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tarixçə (History)</div>
+
+        <div class="sub-title">Xətti vs Qeyri-Xətti Tarixçə</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Xətti (Linear)</div>
+            <p>Rebase istifadəsindən yaranır. Tarixçə düz bir xətt kimi görünür. Oxunması daha asandır.</p>
+          </div>
+          <div class="card">
+            <div class="card-title">Qeyri-Xətti (Non-Linear)</div>
+            <p>Merge commit-lərdən yaranır. Branch-ların qovuşduğu nöqtələr görünür. Həqiqi tarixi əks etdirir.</p>
+          </div>
+        </div>
+
+        <div class="sub-title">HEAD</div>
+        <p>HEAD hal-hazırda üzərində işlədiyiniz commit-ə işarə edən bir pointer-dir. Adətən, aktiv branch-ın son commit-inə işarə edir.</p>
+
+        <div class="sub-title">Ayrılmış HEAD (Detached HEAD)</div>
+        <p>HEAD birbaşa bir commit-ə işarə etdikdə (branch-a yox), "Detached HEAD" vəziyyəti yaranır.</p>
+        <pre><span class="comment"># Köhnə bir commit-ə baxmaq üçün</span>
+git checkout abc1234
+<span class="comment"># Bu hal-hazırda "detached HEAD" vəziyyətidir</span>
+<span class="comment"># Geri qayıtmaq üçün:</span>
+git checkout main</pre>
+
+        <div class="sub-title">git log Seçimləri</div>
+        <pre>git log <span class="flag">--oneline</span>            <span class="comment"># Qısa format</span>
+git log <span class="flag">--graph</span>              <span class="comment"># Qrafik görünüş</span>
+git log <span class="flag">--author=</span><span class="str">"Ad"</span>       <span class="comment"># Müəllif üzrə süz</span>
+git log <span class="flag">--since=</span><span class="str">"2 həftə"</span>   <span class="comment"># Tarix üzrə süz</span>
+git log <span class="flag">--grep=</span><span class="str">"xəta"</span>       <span class="comment"># Mesaj üzrə axtar</span>
+git log <span class="flag">-p</span>                  <span class="comment"># Dəyişiklikləri göstər</span></pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Dəyişiklikləri Geri Almaq (Undoing Changes)</div>
+
+        <div class="sub-title">git revert</div>
+        <p>Köhnə bir commit-in dəyişikliklərini geri almaq üçün yeni bir commit yaradır. Tarixçəni dəyişdirmir — bu onu təhlükəsiz edir.</p>
+        <pre><span class="comment"># Müəyyən bir commit-i geri al</span>
+git revert abc1234
+
+<span class="comment"># Commit etmədən geri al</span>
+git revert <span class="flag">--no-commit</span> abc1234</pre>
+
+        <div class="sub-title">git reset</div>
+        <p>Branch pointer-ini köhnə bir commit-ə geri çəkir. 3 rejimi var:</p>
+        <pre><span class="comment"># --soft: Commit-i geri al, dəyişikliklər staged-da qalır</span>
+git reset <span class="flag">--soft</span> HEAD~1
+
+<span class="comment"># --mixed (default): Staged-ı da sıfırla, fayllar dəyişik qalır</span>
+git reset HEAD~1
+git reset <span class="flag">--mixed</span> HEAD~1
+
+<span class="comment"># --hard: Hər şeyi sil (DİQQƏTLİ OLUN!)</span>
+git reset <span class="flag">--hard</span> HEAD~1</pre>
+        <div class="danger">⚠️ <code>--hard</code> istifadə edərkən çox ehtiyatlı olun — dəyişiklikləriniz itə bilər!</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Fərqləri Görmək (Viewing Diffs)</div>
+        <pre><span class="comment"># Working directory-dəki dəyişikliklər (staged olmayan)</span>
+git diff
+
+<span class="comment"># Staged dəyişikliklər</span>
+git diff <span class="flag">--staged</span>
+
+<span class="comment"># İki commit arasındakı fərq</span>
+git diff abc1234 def5678
+
+<span class="comment"># İki branch arasındakı fərq</span>
+git diff main xususiyyet-branch</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tarixçəni Yenidən Yazmaq (Rewriting History)</div>
+
+        <div class="sub-title">git commit --amend</div>
+        <p>Son commit mesajını dəyişmək və ya yeni dəyişikliklər əlavə etmək üçün istifadə olunur.</p>
+        <pre><span class="comment"># Son commit mesajını dəyiş</span>
+git commit <span class="flag">--amend -m</span> <span class="str">"düzəldilmiş mesaj"</span>
+
+<span class="comment"># Yeni staged dəyişiklikləri son commit-ə əlavə et</span>
+git add unutduğum-fayl.txt
+git commit <span class="flag">--amend --no-edit</span></pre>
+
+        <div class="sub-title">git rebase</div>
+        <p>Commit-ləri yeni bir baza üzərinə yenidən tətbiq edir. Xətti tarixçə yaratmaq üçün istifadə olunur.</p>
+        <pre><span class="comment"># Branch-ı main üzərinə rebase et</span>
+git checkout xususiyyet
+git rebase main
+
+<span class="comment"># İnteraktiv rebase (son 3 commit)</span>
+git rebase <span class="flag">-i</span> HEAD~3</pre>
+
+        <div class="sub-title">git filter-branch</div>
+        <p>Tarixçədən müəyyən faylları silmək, müəllif məlumatlarını dəyişmək kimi əməliyyatlar üçün istifadə olunur. Qüvvətlidir, amma diqqətlə işlədilməlidir.</p>
+
+        <div class="sub-title">git push --force</div>
+        <pre><span class="comment"># Uzaq repo ilə uyğunsuzluğa baxmayaraq göndər</span>
+git push <span class="flag">--force</span> origin branch-adı
+
+<span class="comment"># Daha təhlükəsiz variant</span>
+git push <span class="flag">--force-with-lease</span> origin branch-adı</pre>
+        <div class="danger">⚠️ Paylaşılan branch-larda <code>--force</code> istifadə etməyin — komanda üzvlərinin işini silə bilərsiniz!</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Etiketlər (Tagging)</div>
+        <pre><span class="comment"># Etiket yarat (annotated)</span>
+git tag <span class="flag">-a</span> v1.0.0 <span class="flag">-m</span> <span class="str">"Versiya 1.0.0"</span>
+
+<span class="comment"># Etiketləri listlə</span>
+git tag
+
+<span class="comment"># Etiketləri uzağa göndər</span>
+git push origin v1.0.0
+git push origin <span class="flag">--tags</span>
+
+<span class="comment"># Etikete bax</span>
+git checkout v1.0.0</pre>
+
+        <div class="sub-title">GitHub Releases</div>
+        <p>GitHub-da etiket əsasında "Release" yarada bilərsiniz — versiya notları, yükləmə faylları (binaries) əlavə etmək mümkündür.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Git Hook-ları</div>
+
+        <div class="sub-title">Hook nədir və niyə istifadə olunur?</div>
+        <p>Hook-lar müəyyən Git hadisələri baş verdikdə avtomatik işlədilən skriptlərdir. Kod keyfiyyətini avtomatik yoxlamaq, mesajları formatlamaq üçün idealdır.</p>
+
+        <div class="sub-title">Müştəri (Client) vs Server Hook-ları</div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-title">Client Hook-ları</div>
+            <ul>
+              <li><code>pre-commit</code> — commit-dən əvvəl</li>
+              <li><code>commit-msg</code> — mesajı yoxlayır</li>
+              <li><code>pre-push</code> — push-dan əvvəl</li>
+              <li><code>post-checkout</code> — checkout-dan sonra</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title">Server Hook-ları</div>
+            <ul>
+              <li><code>pre-receive</code> — push qəbulundan əvvəl</li>
+              <li><code>post-receive</code> — push qəbulundan sonra</li>
+              <li><code>post-update</code> — update-dən sonra</li>
+            </ul>
+          </div>
+        </div>
+        <pre><span class="comment"># .git/hooks/pre-commit nümunəsi</span>
+#!/bin/bash
+echo "Linting yoxlanır..."
+npm run lint
+if [ $? -ne 0 ]; then
+  echo "Lint xətası! Commit dayandırıldı."
+  exit 1
+fi</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Submodul-lar (Submodules)</div>
+        <p>Bir Git reposunun içərisində başqa bir Git reposu yerləşdirməyə imkan verir. Paylaşılan kitabxanalar, üçüncü tərəf asılılıqlar üçün istifadə olunur.</p>
+        <pre><span class="comment"># Submodul əlavə et</span>
+git submodule add https://github.com/istifadeci/kitabxana.git lib/kitabxana
+
+<span class="comment"># Klonladıqda submodulları başlat</span>
+git submodule update <span class="flag">--init --recursive</span>
+
+<span class="comment"># Submodulları yenilə</span>
+git submodule update <span class="flag">--remote</span>
+
+<span class="comment"># Submodullarla birlikdə klonla</span>
+git clone <span class="flag">--recursive</span> https://github.com/istifadeci/layihe.git</pre>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 8. GITHUB WORKFLOW ===== -->
+  <div class="phase github-workflow" id="github-workflow">
+    <div class="phase-header">
+      <span class="badge">İş Axını</span>
+      ⚙️ GitHub İş Axını (GitHub Workflow)
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">GitHub CLI</div>
+        <p>GitHub-u terminal vasitəsilə idarə etmək üçün <code>gh</code> əmr satırı aləti.</p>
+        <pre><span class="comment"># Quraşdırma (macOS)</span>
+brew install gh
+
+<span class="comment"># Daxil ol</span>
+gh auth login
+
+<span class="comment"># Repo yaratmaq</span>
+gh repo create layihe-adı <span class="flag">--public</span>
+
+<span class="comment"># Issue açmaq</span>
+gh issue create <span class="flag">--title</span> <span class="str">"Xəta başlığı"</span> <span class="flag">--body</span> <span class="str">"Təsvir"</span>
+
+<span class="comment"># PR yaratmaq</span>
+gh pr create <span class="flag">--title</span> <span class="str">"PR başlığı"</span> <span class="flag">--body</span> <span class="str">"Təsvir"</span>
+
+<span class="comment"># PR siyahısı</span>
+gh pr list</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Actions</div>
+        <p>GitHub Actions — kod dəyişikliklərini avtomatik test etmək, deploy etmək, bildiriş göndərmək kimi prosesləri avtomatlaşdıran CI/CD platformasıdır.</p>
+
+        <div class="sub-title">YAML Sintaksisi</div>
+        <pre><span class="comment"># .github/workflows/ci.yml</span>
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Node.js quraşdır
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Asılılıqları yüklə
+        run: npm install
+      - name: Testləri işlət
+        run: npm test</pre>
+
+        <div class="sub-title">Workflow Tetikleyicilər (Triggers)</div>
+        <pre>on:
+  push:              <span class="comment"># Push olduqda</span>
+  pull_request:      <span class="comment"># PR açıldığında</span>
+  schedule:          <span class="comment"># Zamanlayıcı ilə</span>
+    - cron: '0 9 * * 1'   <span class="comment"># Hər bazar ertəsi 09:00</span>
+  workflow_dispatch: <span class="comment"># Manuel işlədilir</span></pre>
+
+        <div class="sub-title">Gizli Dəyişənlər (Secrets & Env Vars)</div>
+        <pre><span class="comment"># repo Settings → Secrets-dən əlavə edin</span>
+env:
+  MY_SECRET: ${{ secrets.MY_SECRET_KEY }}
+  NODE_ENV: production</pre>
+
+        <div class="sub-title">Asılılıqların Keşlənməsi</div>
+        <pre>- name: Cache node_modules
+  uses: actions/cache@v3
+  with:
+    path: ~/.npm
+    key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}</pre>
+
+        <div class="sub-title">Artifact Saxlama</div>
+        <pre>- name: Build fayllarını yüklə
+  uses: actions/upload-artifact@v3
+  with:
+    name: build-files
+    path: dist/</pre>
+
+        <div class="sub-title">Marketplace Actions</div>
+        <p>GitHub Marketplace-də minlərlə hazır action var: deploy (AWS, Vercel, Netlify), bildiriş (Slack, e-mail), test alətləri (Codecov) və s.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 9. ADVANCED GIT ===== -->
+  <div class="phase advanced" id="advanced">
+    <div class="phase-header">
+      <span class="badge">Qabaqcıl</span>
+      🧠 Qabaqcıl Git Mövzuları (Advanced Git Topics)
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">Git Reflog</div>
+        <p>Reflog Git-in bütün HEAD hərəkətlərinin gizli jurnalıdır. Yanlışlıqla sildiginiz commit-ləri geri qaytarmaq üçün istifadə olunur.</p>
+        <pre><span class="comment"># Bütün HEAD tarixçəsini göstər</span>
+git reflog
+
+<span class="comment"># İtirilmiş commit-i bərpa et</span>
+git checkout HEAD@{3}
+
+<span class="comment"># Branch-ı əvvəlki vəziyyətinə qaytar</span>
+git reset <span class="flag">--hard</span> HEAD@{5}</pre>
+        <div class="tip">💡 Reflog — Git-in "geri alma" funksiyasıdır. --hard reset-dən sonra belə məlumatları bərpa edə bilərsiniz.</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Git Bisect</div>
+        <p>Baqın hansı commit-də daxil olduğunu tapmaq üçün ikili axtarış (binary search) alqoritmini istifadə edir.</p>
+        <pre><span class="comment"># Bisect-i başlat</span>
+git bisect start
+
+<span class="comment"># Hal-hazırkı commit pisdir</span>
+git bisect bad
+
+<span class="comment"># Köhnə bir commit yaxşı idi</span>
+git bisect good v2.0.0
+
+<span class="comment"># Git avtomatik ortaya atlar — siz yaxşı/pis deyin</span>
+git bisect good    <span class="comment"># bu commit yaxşıdır</span>
+git bisect bad     <span class="comment"># bu commit pisdir</span>
+
+<span class="comment"># Tamamlandıqda sıfırla</span>
+git bisect reset</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Git Worktree</div>
+        <p>Eyni Git reposunda birdən çox iş sahəsini eyni anda açıq saxlamağa imkan verir. Eyni vaxtda iki branch-da işləmək lazım gəldikdə faydalıdır.</p>
+        <pre><span class="comment"># Yeni worktree əlavə et</span>
+git worktree add ../hotfix hotfix-branch
+
+<span class="comment"># Mövcud worktree-ləri listlə</span>
+git worktree list
+
+<span class="comment"># Worktree-ni sil</span>
+git worktree remove ../hotfix</pre>
+
+        <div class="sub-title">Git Attributes</div>
+        <p><code>.gitattributes</code> faylı faylların Git tərəfindən necə idarə ediləcəyini müəyyən edir: satır sonları (line endings), diff formatları, birləşmə strategiyaları.</p>
+        <pre><span class="comment"># .gitattributes nümunəsi</span>
+*.txt text eol=lf
+*.png binary
+*.md diff=markdown</pre>
+
+        <div class="sub-title">Git LFS (Large File Storage)</div>
+        <p>Böyük ikili faylları (şəkillər, videolar, modellər) Git reposunda saxlamaq üçün Git LFS istifadə olunur. Faylların özü ayrı bir serverdə, Git-də isə yalnız işarəçi (pointer) saxlanılır.</p>
+        <pre>git lfs install
+git lfs track <span class="str">"*.psd"</span>
+git add .gitattributes
+git add dizayn.psd
+git commit <span class="flag">-m</span> <span class="str">"böyük fayl əlavə edildi"</span></pre>
+
+        <div class="sub-title">Git Patch</div>
+        <p>Dəyişiklikləri e-mail vasitəsilə və ya fayl kimi paylaşmaq üçün patch faylları yaratmaq mümkündür.</p>
+        <pre><span class="comment"># Patch faylı yarat</span>
+git format-patch HEAD~3
+
+<span class="comment"># Patch tətbiq et</span>
+git apply 0001-commit-adı.patch</pre>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 10. GITHUB API ===== -->
+  <div class="phase github-workflow" id="github-api">
+    <div class="phase-header">
+      <span class="badge">API</span>
+      🔌 GitHub API & Developer Alətləri
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">REST API</div>
+        <p>GitHub REST API ilə repolar, issues, PR-lar, istifadəçilər üzərində proqramatik əməliyyatlar aparmaq mümkündür.</p>
+        <pre><span class="comment"># Repoları listlə</span>
+curl -H <span class="str">"Authorization: token TOKEN"</span> \
+  https://api.github.com/user/repos
+
+<span class="comment"># Issue yarat</span>
+curl <span class="flag">-X POST</span> \
+  -H <span class="str">"Authorization: token TOKEN"</span> \
+  -d '{"title":"Xəta başlığı"}' \
+  https://api.github.com/repos/istifadeci/repo/issues</pre>
+
+        <div class="sub-title">GraphQL API</div>
+        <p>REST-dən daha çevik bir sorğu dili. Yalnız lazım olduğunuz məlumatları bir sorğu ilə ala bilərsiniz.</p>
+        <pre>query {
+  repository(owner: "istifadeci", name: "repo") {
+    issues(last: 20, states: OPEN) {
+      nodes {
+        title
+        createdAt
+        author { login }
+      }
+    }
+  }
+}</pre>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Tətbiqləri (Apps)</div>
+
+        <div class="sub-title">GitHub Apps</div>
+        <p>GitHub-un özündə çalışan, müəyyən hüquqlarla repolara bağlanabilen tətbiqlər. CI/CD alətləri, kod analiz tətbiqləri bu kateqoriyaya aiddir.</p>
+
+        <div class="sub-title">OAuth Apps</div>
+        <p>GitHub hesabı vasitəsilə giriş (GitHub ilə Daxil Ol) icazə verən tətbiqlər.</p>
+
+        <div class="sub-title">Webhooks</div>
+        <p>Müəyyən GitHub hadisələri (push, PR açılması, issue yaradılması) baş verdikdə müəyyən URL-ə POST sorğu göndərir. Bu yolla xarici sistemlər GitHub-la inteqrasiya edə bilər.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== 11. MORE FEATURES ===== -->
+  <div class="phase more-features" id="more-features">
+    <div class="phase-header">
+      <span class="badge">Əlavə</span>
+      🌟 Əlavə GitHub Xüsusiyyətləri
+    </div>
+    <div class="phase-body">
+
+      <div class="section">
+        <div class="section-title">GitHub Pages</div>
+        <p>Reponuzdan birbaşa statik vebsayt yayımlamağa imkan verir. Portfölyo saytları, layihə sənədləri, bloglar üçün idealdır. <code>github.io</code> domen adı pulsuz verilir.</p>
+        <pre><span class="comment"># Sadəcə Settings → Pages bölməsindən</span>
+<span class="comment"># Branch seçin (adətən gh-pages və ya main/docs)</span>
+<span class="comment"># URL: username.github.io/repo-adı</span></pre>
+
+        <div class="sub-title">Fərdi Domenlər</div>
+        <p>Custom domain tənzimləmək üçün <code>CNAME</code> faylı əlavə edirsiniz və DNS qeydlərini tənzimləyirsiniz.</p>
+
+        <div class="sub-title">Statik Sayt Generatorları</div>
+        <p>Jekyll, Hugo, Gatsby kimi generatorlar Markdown fayllarından statik sayt yaradır. GitHub Actions ilə avtomatik deploy edilə bilər.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Gists</div>
+        <p>Kiçik kod parçaları, qeydlər, sənədlər paylaşmaq üçün sadə bir platformadır. Tam repo yaratmağa ehtiyac olmadan, versiyalanmış kod paylaşmağı mümkün edir.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Codespaces</div>
+        <p>Brauzerdə tam fəaliyyət göstərən bulud inkişaf mühitidir (cloud dev environment). VS Code interfeysini birbaşa GitHub-da işlədirsiniz — lokal quraşdırma tələb etmir.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Packages</div>
+        <p>npm, Maven, NuGet, Docker kimi paket registrlərini GitHub hesabınızda idarə etməyə imkan verir. Öz paketlərinizi GitHub-da yayımlayıb istifadə edə bilərsiniz.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Sponsors</div>
+        <p>Açıq mənbə iştirakçılarını maddi cəhətdən dəstəkləmək üçün platforma. Developer-lər öz profillərinə "Sponsor" düyməsi əlavə edə bilər.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Security</div>
+        <ul>
+          <li><strong>Dependabot:</strong> Asılılıqlardakı təhlükəsizlik zəifliklərini avtomatik aşkar edir</li>
+          <li><strong>Code Scanning:</strong> Kodunuzdakı təhlükəsizlik açıqlarını tapır</li>
+          <li><strong>Secret Scanning:</strong> Kodda yanlışlıqla yazılmış şifrə/token-ləri aşkar edir</li>
+          <li><strong>Security Policy:</strong> <code>SECURITY.md</code> faylı ilə zəiflik bildirmə proseduru</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Copilot</div>
+        <p>Süni intellekt əsaslı kod köməkçisi. Şərhlər əsasında kod yaradır, tamamlayır, izah edir. VS Code, JetBrains, Neovim kimi redaktorlarla inteqrasiya olunur.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Models</div>
+        <p>GitHub-da müxtəlif AI modelləri (GPT-4o, Llama, Mistral və s.) birbaşa sınaqdan keçirmək, API vasitəsilə istifadə etmək imkanı.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Education</div>
+        <ul>
+          <li><strong>Student Developer Pack:</strong> Tələbələr üçün pulsuz developer alətləri paketi</li>
+          <li><strong>GitHub Classroom:</strong> Müəllimlər üçün tapşırıq idarəsi platforması</li>
+          <li><strong>Campus Program:</strong> Universitetlər üçün GitHub xidmətləri</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-title">GitHub Marketplace</div>
+        <p>GitHub ilə inteqrasiya olan tətbiqlər (GitHub Apps, Actions) üçün bazar yeri. Burada CI/CD, kod keyfiyyəti, layihə idarəsi, təhlükəsizlik alətlərini tapa bilərsiniz.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<a href="#" class="back-to-top" title="Yuxarı qayıt">↑</a>
+
+</body>
+</html>
